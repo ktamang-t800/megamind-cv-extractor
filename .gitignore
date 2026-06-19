@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+data/megamind_candidates.db
+data/uploads/
+data/generated_profiles/
