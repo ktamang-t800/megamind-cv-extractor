@@ -23,7 +23,7 @@ LOGO_PATH = BASE_DIR / "assets" / "megamind_logo.png"
 GENERATED_DIR.mkdir(parents=True, exist_ok=True)
 
 
-COMPANY_NAME = "Megamind Business Consultant Pvt. Ltd."
+COMPANY_NAME = "Megamind Business Consult Pvt. Ltd."
 WEBSITE = "https://megamindbiz.com/"
 
 SOFT_BEIGE = colors.HexColor("#ECE9DF")

@@ -4,6 +4,7 @@ from datetime import datetime
 
 from utils.extractor import extract_text_from_file, extract_candidate_data_with_openai
 from utils.pdf_generator import generate_candidate_profile_pdf
+from utils.docx_generator import generate_candidate_profile_docx
 from utils.db import init_db, get_next_candidate_id, save_candidate_record, get_candidate_count
 
 APP_TITLE = "Upload Resume"
@@ -220,7 +221,12 @@ def main():
                         role_requested_by_client=role_requested_by_client,
                         client_company_name=client_company_name,
                     )
-
+                    docx_path = generate_candidate_profile_docx(
+                        candidate_data=candidate_data,
+                        candidate_id=candidate_id,
+                        role_requested_by_client=role_requested_by_client,
+                        client_company_name=client_company_name,
+                    )
                     save_candidate_record(
                         candidate_id=candidate_id,
                         candidate_data=candidate_data,
@@ -236,6 +242,16 @@ def main():
                 )
 
                 show_pdf_download_button(pdf_path, candidate_id)
+
+                if docx_path.exists():
+                    with open(docx_path, "rb") as docx_file:
+                        st.download_button(
+                            label="⬇️ Download Megamind Candidate Profile Word",
+                            data=docx_file.read(),
+                            file_name=docx_path.name,
+                            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            key=f"download_docx_{candidate_id}",
+                        )
 
                 with st.expander(f"View internal extracted details: {uploaded_file.name}"):
                     show_candidate_data(candidate_data, candidate_id)

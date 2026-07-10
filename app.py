@@ -2,7 +2,7 @@ import streamlit as st
 from pathlib import Path
 
 APP_TITLE = "Megamind CV Template Extractor"
-COMPANY_NAME = "Megamind Business Consultant Pvt. Ltd."
+COMPANY_NAME = "Megamind Business Consult Pvt. Ltd."
 WEBSITE = "https://megamindbiz.com/"
 
 BASE_DIR = Path(__file__).resolve().parent
